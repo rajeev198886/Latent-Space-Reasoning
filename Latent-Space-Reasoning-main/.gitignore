@@ -32,3 +32,6 @@ Thumbs.db
 .*
 !.gitignore
 workspace/
+
+# Static site build output.
+dist/

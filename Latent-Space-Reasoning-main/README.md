@@ -34,6 +34,10 @@ The `demo` command opens a temporary guest session on the offline `project_docs`
 
 The browser dashboard, Python HTTP service and project documentation corpus are wired through the project-root `corpora.json` registry. Login, signup, password reset and logout use the Python backend: account records are stored in SQLite, passwords are PBKDF2-hashed, and browser sessions use HTTP-only cookies. Signup displays a one-time recovery code; password reset requires that code because this local service has no email delivery channel. Protected dashboard requests require a backend session.
 
+### Hosted demo
+
+The repository-root `netlify.toml` publishes the same dashboard as a static site. `site/build.mjs` copies the UI and the allow-listed documentation, and `site/hosted.js` runs the `project_docs` lexical search in the browser. The hosted page is public and has no accounts; login, other corpora, the CLI and MCP still need the local Python service.
+
 To add the Datadog research corpus, the setup command downloads Datadog's SEC filings into `workspace/datadog_sec`, extracts text locally, and registers the corpus. Supply a real contact email for the SEC User-Agent:
 
 ```powershell
