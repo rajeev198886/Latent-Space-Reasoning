@@ -27,16 +27,16 @@ details{font-size:13px;margin:8px 0;overflow-wrap:anywhere}#status{min-height:25
 #ask{background:linear-gradient(110deg,#7c3aed,#2563eb);border:0;box-shadow:0 8px 25px #4f46e544}.tag{background:#24264c;color:#b9c5ff}
 .identity{font-size:13px;color:#c7cbea}.logout{margin-left:12px;border-color:#514066}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 16px}.metric{padding:16px;border:1px solid #272d4b;border-radius:14px;background:linear-gradient(135deg,#171c35,#111527)}.metric b{display:block;font-size:21px;letter-spacing:-.04em}.metric span{font-size:12px;color:var(--muted)}
 .auth{position:fixed;z-index:5;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#090c18ee,#11142bee);backdrop-filter:blur(18px)}.auth[hidden]{display:none}.auth-card{position:relative;overflow:hidden;width:min(440px,100%);border:1px solid #36365f;border-radius:24px;padding:32px;background:linear-gradient(145deg,#171b35,#101426);box-shadow:0 30px 100px #0009}.auth-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#7549ff44;filter:blur(60px);right:-100px;top:-130px;animation:float 7s ease-in-out infinite alternate}.auth-card>*{position:relative}.brandmark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#22d3ee);font-size:22px;margin-bottom:18px;box-shadow:0 0 34px #8b5cf655}.auth-card h2{font-size:27px;letter-spacing:-.05em;margin:0 0 4px}.auth-card .muted{margin:0 0 22px}.auth-card label{display:block;font-size:13px;margin:12px 0 6px}.auth-card input{width:100%;padding:12px}.auth-card .primary{width:100%;margin-top:18px;padding:12px;background:linear-gradient(110deg,#8b5cf6,#2563eb);border:0;font-weight:700}.auth-links{display:flex;justify-content:space-between;margin-top:16px}.auth-links button{border:0;background:none;color:#a5b4fc;padding:4px;font-size:13px}.auth-message{min-height:22px;color:#67e8f9;font-size:13px;margin-top:10px}.auth-note{font-size:11px;color:#7e86a5;margin-top:16px}#signup-fields[hidden],#reset-fields[hidden]{display:none}@keyframes float{to{transform:translate(-25px,25px)}}
-@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:16px}header{padding:20px}}
+@media(max-width:850px){.metric-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.layout>*{min-width:0}select{max-width:100%}.layout{grid-template-columns:1fr}main{padding:16px}header{padding:20px}}
 </style>
-<header><div><h1>âœ¦ Latent memory</h1><p>Explore the corpus. Bring out the context. Keep the sources.</p></div><div class="identity"><span id="user-label"></span><button id="logout" class="logout" type="button" hidden>Log out</button></div></header>
+<header><div><h1>✦ Latent memory</h1><p>Explore the corpus. Bring out the context. Keep the sources.</p></div><div class="identity"><span id="user-label"></span><button id="logout" class="logout" type="button" hidden>Log out</button></div></header>
 <main>
-<section class="metric-row" aria-label="Workbench overview"><div class="metric"><b>Source verified</b><span>Exact excerpts with byte identity checks</span></div><div class="metric"><b>0 model calls</b><span>Local CPU exploration workbench</span></div><div class="metric"><b id="corpus-count">â€¦</b><span>Registered memory collections</span></div></section>
+<section class="metric-row" aria-label="Workbench overview"><div class="metric"><b>Source verified</b><span>Exact excerpts with byte identity checks</span></div><div class="metric"><b>0 model calls</b><span>Local CPU exploration workbench</span></div><div class="metric"><b id="corpus-count">…</b><span>Registered memory collections</span></div></section>
 <form id="question-form">
  <div class="row">
   <label for="corpus">Memory</label><select id="corpus"></select>
   <label for="k">Spans</label><input id="k" type="number" min="1" max="16" value="8">
-  <span class="tag">Local CPU Â· no reader Â· no generated answer</span>
+  <span class="tag">Local CPU · no reader · no generated answer</span>
  </div>
  <label for="question">What would you like to explore?</label>
  <textarea id="question" placeholder="What business and technical risks recur across the filings?" required maxlength="4096"></textarea>
@@ -55,30 +55,33 @@ details{font-size:13px;margin:8px 0;overflow-wrap:anywhere}#status{min-height:25
   <div id="context"><p class="empty">Exact excerpts will appear here, grouped by facet. Open neighbors to recover local context, or follow source references.</p></div>
  </section>
  <aside>
-  <section class="panel"><h2>Coverage, not certainty</h2><div id="coverage">No query yet. A search cannot certify â€œnot in memory.â€</div></section>
+  <section class="panel"><h2>Coverage, not certainty</h2><div id="coverage">No query yet. A search cannot certify “not in memory.”</div></section>
   <section class="panel"><h2>How memory got here</h2><div id="trace">The exploration trace appears live as steps finish.</div></section>
   <section class="panel"><h2>Open next</h2><div id="related">Related terms will come from the source quotes.</div></section>
  </aside>
 </div>
 </main>
-<div id="recovery-notice" class="panel" hidden></div><section id="auth" class="auth"><div class="auth-card"><div class="brandmark">âœ¦</div><h2 id="auth-title">Welcome back</h2><p class="muted" id="auth-subtitle">Sign in to open your reasoning workbench.</p><form id="auth-form"><div id="signup-fields" hidden><label for="auth-name">Your name</label><input id="auth-name" autocomplete="name" maxlength="80" placeholder="Alex Morgan"></div><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"><div id="password-field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="10" required maxlength="128" placeholder="At least 10 characters"></div><div id="reset-fields" hidden><label for="auth-recovery">Recovery code</label><input id="auth-recovery" autocomplete="one-time-code" maxlength="80" placeholder="Saved recovery code"><label for="auth-new-password">New password</label><input id="auth-new-password" type="password" minlength="10" maxlength="128" placeholder="At least 10 characters"></div><button id="auth-submit" class="primary" type="submit">Sign in</button><div class="auth-message" id="auth-message" role="status"></div></form><div class="auth-links"><button type="button" id="auth-toggle">Create an account</button><button type="button" id="forgot">Forgot password?</button></div><div class="auth-note">Local account; sign-in is checked by the backend running on this computer.</div></div></section>
+<div id="recovery-notice" class="panel" hidden></div><section id="auth" class="auth"><div class="auth-card"><div class="brandmark">✦</div><h2 id="auth-title">Welcome back</h2><p class="muted" id="auth-subtitle">Sign in to open your reasoning workbench.</p><form id="auth-form"><div id="signup-fields" hidden><label for="auth-name">Your name</label><input id="auth-name" autocomplete="name" maxlength="80" placeholder="Alex Morgan"></div><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"><div id="password-field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="10" required maxlength="128" placeholder="At least 10 characters"></div><div id="reset-fields" hidden><label for="auth-recovery">Recovery code</label><input id="auth-recovery" autocomplete="one-time-code" maxlength="80" placeholder="Saved recovery code"><label for="auth-new-password">New password</label><input id="auth-new-password" type="password" minlength="10" maxlength="128" placeholder="At least 10 characters"></div><button id="auth-submit" class="primary" type="submit">Sign in</button><div class="auth-message" id="auth-message" role="status"></div></form><div class="auth-links"><button type="button" id="auth-toggle">Create an account</button><button type="button" id="forgot">Forgot password?</button></div><div class="auth-note">Local account; sign-in is checked by the backend running on this computer.</div></div></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 let pack=null, previous="", busy=false;
 const pinned=new Map();
 let authMode="login";
+// Set by site/hosted.js on the static site, where there is no Python service.
+const hosted=window.latentHosted||null;
 const demoMode=new URLSearchParams(location.search).get("demo")==="1";
 function setAuthMode(mode){authMode=mode;$("auth-message").textContent="";$("signup-fields").hidden=mode!=="signup";$("reset-fields").hidden=mode!=="reset";$("password-field").hidden=mode==="reset";$("auth-password").required=mode!=="reset";$("auth-recovery").required=mode==="reset";$("auth-new-password").required=mode==="reset";$("auth-title").textContent=mode==="signup"?"Create your space":mode==="reset"?"Reset password":"Welcome back";$("auth-subtitle").textContent=mode==="signup"?"Create an account on this local service.":mode==="reset"?"Use the recovery code saved at signup.":"Sign in to open your reasoning workbench.";$("auth-submit").textContent=mode==="signup"?"Create account":mode==="reset"?"Reset password":"Sign in";$("auth-toggle").textContent=mode==="signup"?"Back to sign in":"Create an account";$("forgot").hidden=mode!=="login";}
-function enter(user,recovery){$("auth").hidden=true;$("user-label").textContent=user.demo?"Guest demo | project docs":`${user.name} | local account`;$("logout").textContent=user.demo?"Exit demo":"Log out";$("logout").hidden=false;if(recovery){$("recovery-notice").hidden=false;$("recovery-notice").textContent=`Save this recovery code now. It is shown only once: ${recovery}`;}if(user.demo){$("question").value="What are the current execution limits?";$("question").placeholder="Try a question about the project documentation";}loadStatus();}
+function enter(user,recovery){$("auth").hidden=true;$("user-label").textContent=hosted?"Public demo | project docs":user.demo?"Guest demo | project docs":`${user.name} | local account`;$("logout").textContent=user.demo?"Exit demo":"Log out";$("logout").hidden=!!hosted;if(recovery){$("recovery-notice").hidden=false;$("recovery-notice").textContent=`Save this recovery code now. It is shown only once: ${recovery}`;}if(user.demo){$("question").value="What are the current execution limits?";$("question").placeholder="Try a question about the project documentation";}loadStatus();}
 function exit(){$("auth").hidden=false;$("user-label").textContent="";$("logout").hidden=true;$("recovery-notice").hidden=true;setAuthMode("login");$("auth-password").value="";}
-async function authRequest(payload){const response=await fetch("/auth",{method:payload.action?"POST":"GET",headers:payload.action?{"Content-Type":"application/json","X-Latent-Client":"context-pack"}:{},body:payload.action?JSON.stringify(payload):undefined,credentials:"same-origin"});const result=await response.json();if(!response.ok)throw Error(result.error);return result;}
+async function authRequest(payload){if(hosted)return {user:hosted.user};const response=await fetch("/auth",{method:payload.action?"POST":"GET",headers:payload.action?{"Content-Type":"application/json","X-Latent-Client":"context-pack"}:{},body:payload.action?JSON.stringify(payload):undefined,credentials:"same-origin"});const result=await response.json();if(!response.ok)throw Error(result.error);return result;}
 $("auth-toggle").onclick=()=>setAuthMode(authMode==="signup"?"login":"signup");$("forgot").onclick=()=>setAuthMode("reset");$("logout").onclick=async()=>{try{await authRequest({action:"logout"})}finally{exit()}};
 $("auth-form").onsubmit=async event=>{event.preventDefault();const message=$("auth-message");const payload={action:authMode,email:$("auth-email").value.trim(),password:authMode==="reset"?$("auth-new-password").value:$("auth-password").value};if(authMode==="signup")payload.name=$("auth-name").value.trim();if(authMode==="reset")payload.recovery_code=$("auth-recovery").value.trim();try{const result=await authRequest(payload);enter(result.user,result.recovery_code)}catch(error){message.textContent=error.message}};
 function text(tag,value,cls){const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;}
 function state(message,error=false){$("status").textContent=message;$("status").className=error?"error":"";}
 function button(label,action){const b=text("button",label);b.type="button";b.onclick=action;return b;}
 async function api(method,arguments_={}){
+ if(hosted)return hosted.invoke({method,corpus:$("corpus").value,...arguments_});
  const response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json","X-Latent-Client":"context-pack"},
  body:JSON.stringify({method,corpus:$("corpus").value,...arguments_})});
  const result=await response.json();if(!response.ok)throw Error(result.error);return result;
@@ -87,12 +90,12 @@ function updateWorking(){
  $("working").textContent=pinned.size?`${pinned.size} pinned span(s): ${[...pinned.keys()].join(", ")}. Reverified on every follow-up.`:
  "No pinned spans. Context stays in this browser tab only.";
 }
-function traceStep(step){const item=text("div",`${step.step}. ${step.operation} â€” ${step.why}`,"trace");
- item.append(text("div",step.regions.join(" Â· "),"muted"));$("trace").append(item);}
+function traceStep(step){const item=text("div",`${step.step}. ${step.operation} — ${step.why}`,"trace");
+ item.append(text("div",step.regions.join(" · "),"muted"));$("trace").append(item);}
 function makeSpan(span){
  const article=document.createElement("article");
- article.append(text("div",`${span.file}${span.page===null?"":` Â· page/leaf ${span.page}`} Â· bytes ${span.start_byte}:${span.end_byte}`,"source"));
- article.append(text("span","VERIFIED Â· byte identity only","tag"));
+ article.append(text("div",`${span.file}${span.page===null?"":` · page/leaf ${span.page}`} · bytes ${span.start_byte}:${span.end_byte}`,"source"));
+ article.append(text("span","VERIFIED · byte identity only","tag"));
  article.append(text("blockquote",span.text));
  const details=document.createElement("details");details.append(text("summary","Span ID, hashes and coordinate system"));
  details.append(text("div",`${span.id}\nSpan SHA-256: ${span.sha256}\nSource SHA-256: ${span.source_sha256}\n${span.offsets}. PDF page markers may be embedded in the exact quote.`));article.append(details);
@@ -108,33 +111,35 @@ function display(value){
  pack=value;$("context").replaceChildren();$("description").textContent=value.corpus_description;
  for(const group of value.facets){const section=document.createElement("section");section.append(text("h3",group.topic));
  for(const span of group.spans)section.append(makeSpan(span));$("context").append(section);}
+ if(!value.facets.length)$("context").append(text("p","No excerpts matched these words. This does not establish absence.","empty"));
  const c=value.coverage;$("coverage").replaceChildren(
- text("p",`${c.returned_spans} verified spans Â· ${c.returned_files} source files. Index: ${c.indexed_files} files / ${c.indexed_spans} spans.`),
+ text("p",`${c.returned_spans} verified spans · ${c.returned_files} source files. Index: ${c.indexed_files} files / ${c.indexed_spans} spans.`),
  text("p","Completeness UNKNOWN. Not in memory UNKNOWN."),
  text("p","Thin/unseen query terms: "+(c.thin_or_unseen_query_terms.join(", ")||"none observed")),
  text("small","Uncalibrated lexical signal, not semantic coverage. "+value.ambiguity.note));
  $("related").replaceChildren();
- for(const topic of value.related_topics)$("related").append(button(topic,()=>{$("question").value=previous+" â€” focus on "+topic;explore();})," ");
- state(`Context ready Â· ${value.seconds.toFixed(3)}s memory work Â· 0 model calls Â· 0 generated tokens${value.truncated?" Â· output bounded":""}`);
+ for(const topic of value.related_topics)$("related").append(button(topic,()=>{$("question").value=previous+" — focus on "+topic;explore();})," ");
+ state(`Context ready · ${value.seconds.toFixed(3)}s memory work · 0 model calls · 0 generated tokens${value.truncated?" · output bounded":""}`);
 }
 async function navigate(method,args){
- if(busy)return;busy=true;state("Opening and verifying source contextâ€¦");
+ if(busy)return;busy=true;state("Opening and verifying source context…");
  try{const result=await api(method,{arguments:args});const section=document.createElement("section");
  section.append(text("h3",method.replaceAll("_"," ")));
  for(const span of result.passages)section.append(makeSpan(span));
  if(!result.passages.length)section.append(text("p","No supported literal reference targets returned. This does not establish absence."));
- $("context").prepend(section);state(`${result.passages.length} span(s) opened and verified Â· ${(result.seconds||0).toFixed(3)}s`);}
+ $("context").prepend(section);state(`${result.passages.length} span(s) opened and verified · ${(result.seconds||0).toFixed(3)}s`);}
  catch(error){state(error.message,true);}finally{busy=false;}
 }
 async function explore(mode="normal"){
  if(busy)return;const question=$("question").value.trim();if(!question){$("question").focus();return;}
- busy=true;$("ask").disabled=true;$("trace").replaceChildren();state("Exploring and verifying memoryâ€¦");
+ busy=true;$("ask").disabled=true;$("trace").replaceChildren();state("Exploring and verifying memory…");
  const oldIds=pack?pack.facets.flatMap(g=>g.spans.map(p=>p.id)).slice(0,4):[];
  const working=$("followup").checked?[...new Set([...pinned.keys(),...oldIds])].slice(0,16):[];
  const options={k:Math.max(1,Math.min(16,Number($("k").value)||8)),hops:2,
  working_ids:mode==="broader"?[]:mode==="narrower"?[...pinned.keys()]:working,
  previous_question:mode==="broader"?"":previous};
  try{
+ if(hosted){display(await hosted.invoke({method:"ask",corpus:$("corpus").value,question,options},traceStep));previous=question;return;}
  const response=await fetch("/events",{method:"POST",headers:{"Content-Type":"application/json","X-Latent-Client":"context-pack"},
  body:JSON.stringify({method:"ask",corpus:$("corpus").value,question,options})});
  if(!response.ok)throw Error((await response.json()).error);
@@ -152,7 +157,8 @@ $("broader").onclick=()=>{const q=$("question").value.trim();const terms=q.split
 $("narrower").onclick=()=>{if(!pinned.size){state("Pin a span first, then refine the question and narrow.",true);return;}explore("narrower");};
 $("clear").onclick=()=>{pinned.clear();pack=null;previous="";updateWorking();state("Working context cleared. Next query starts fresh.");};
 $("corpus").onchange=()=>{pinned.clear();pack=null;previous="";updateWorking();$("context").replaceChildren(text("p","Memory changed. Ask a fresh question."));};
-async function loadStatus(){try{const result=await api("status");$("corpus-count").textContent=`${Object.keys(result.corpora).length} collections`;const selected=new URLSearchParams(location.search).get("corpus")||"datadog";for(const [key,description]of Object.entries(result.corpora)){const option=text("option",key);option.value=key;option.title=description;$("corpus").append(option);}if([...$("corpus").options].some(o=>o.value===selected))$("corpus").value=selected;}catch(error){state(error.message,true);}}
+async function loadStatus(){try{const result=await api("status");$("corpus-count").textContent=(n=>`${n} collection${n===1?"":"s"}`)(Object.keys(result.corpora).length);const selected=new URLSearchParams(location.search).get("corpus")||"datadog";for(const [key,description]of Object.entries(result.corpora)){const option=text("option",key);option.value=key;option.title=description;$("corpus").append(option);}if([...$("corpus").options].some(o=>o.value===selected))$("corpus").value=selected;}catch(error){state(error.message,true);}}
+if(hosted)$("auth").hidden=true;
 (async()=>{try{const result=await authRequest(demoMode?{action:"demo"}:{});enter(result.user)}catch(error){if(demoMode)state("Demo unavailable: "+error.message,true);setAuthMode("login")}})();
 </script>
 </html>

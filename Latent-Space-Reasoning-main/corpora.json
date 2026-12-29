@@ -3,10 +3,5 @@
     "config": "project_docs_config.json",
     "source_root": "docs",
     "description": "Approved project documentation. Offline lexical search with exact source excerpts."
-  },
-  "datadog": {
-    "config": "workspace/datadog_sec_config.json",
-    "source_root": "workspace/datadog_sec",
-    "description": "Datadog SEC FY2025 10-K and 2026 Q1\u2013Q3 10-Q filings; offline lexical search with exact local excerpts."
   }
 }
