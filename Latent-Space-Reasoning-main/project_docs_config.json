@@ -1,0 +1,10 @@
+{
+  "backend": "project_docs",
+  "allowed_paths": [
+    "ARCHITECTURE.md",
+    "CONTEXT_TOOL.md",
+    "FAILURES.md",
+    "LATENT_MCP_PROJECT_GUIDE.md",
+    "RESULTS.md"
+  ]
+}
